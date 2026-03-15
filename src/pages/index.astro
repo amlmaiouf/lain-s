@@ -1,17 +1,149 @@
 ---
-
 ---
-
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~/you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #13110e; color: #f0ebe3; min-height: 100vh; }
+    .wrap { display: grid; grid-template-columns: 160px 1fr; min-height: 100vh; }
+
+    /* sidebar */
+    .side { background: #0e0c09; border-right: 0.5px solid rgba(255,255,255,0.07); padding: 28px 20px; display: flex; flex-direction: column; gap: 32px; }
+    .side-logo { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #c9a96e; letter-spacing: 0.05em; }
+    .side-arabic { font-size: 11px; color: rgba(201,169,110,0.4); margin-top: 2px; font-family: serif; }
+    .side-nav { display: flex; flex-direction: column; gap: 4px; }
+    .side-nav a { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.28); padding: 7px 10px; border-radius: 4px; text-decoration: none; transition: all 0.15s; letter-spacing: 0.04em; border: 0.5px solid transparent; }
+    .side-nav a:hover { color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.04); }
+    .side-nav a.active { color: #c9a96e; background: rgba(201,169,110,0.08); border-color: rgba(201,169,110,0.2); }
+    .side-meta { margin-top: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.15); line-height: 1.8; }
+    .side-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #4a9e6b; margin-right: 5px; }
+
+    /* main */
+    .main { display: flex; flex-direction: column; }
+    .hero { padding: 40px 36px 36px; border-bottom: 0.5px solid rgba(255,255,255,0.06); }
+    .hero-bismillah { font-size: 26px; color: rgba(201,169,110,0.55); font-family: serif; margin-bottom: 28px; }
+    .hero-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.22); letter-spacing: 0.12em; margin-bottom: 12px; }
+    .hero-h1 { font-family: 'Lora', serif; font-size: 26px; line-height: 1.4; color: #f0ebe3; margin-bottom: 16px; }
+    .hero-h1 em { color: #c9a96e; font-style: italic; }
+    .hero-p { font-family: 'Lora', serif; font-size: 13.5px; color: rgba(240,235,227,0.45); line-height: 1.8; max-width: 440px; }
+
+    /* feed */
+    .feed { padding: 28px 36px; flex: 1; }
+    .feed-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; margin-bottom: 20px; }
+    .entry { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 14px 0; border-bottom: 0.5px solid rgba(255,255,255,0.05); }
+    .entry:last-child { border-bottom: none; }
+    .entry-left { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.18); line-height: 1.7; padding-top: 2px; }
+    .entry-type { font-size: 9px; letter-spacing: 0.08em; color: #c9a96e; opacity: 0.7; display: block; margin-bottom: 2px; }
+    .entry-title { font-family: 'Lora', serif; font-size: 13.5px; color: rgba(240,235,227,0.8); line-height: 1.55; text-decoration: none; display: block; transition: color 0.15s; }
+    .entry-title:hover { color: #c9a96e; }
+    .entry-note { font-family: 'Lora', serif; font-size: 12px; color: rgba(240,235,227,0.3); line-height: 1.6; margin-top: 4px; font-style: italic; }
+
+    /* now strip */
+    .now-strip { padding: 20px 36px; border-top: 0.5px solid rgba(255,255,255,0.06); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .now-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .now-val { font-family: 'Lora', serif; font-size: 13px; color: rgba(240,235,227,0.6); line-height: 1.5; }
+    .now-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.2); margin-top: 2px; }
+
+    /* hadith */
+    .hadith { padding: 18px 36px; border-top: 0.5px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .hadith-text { font-family: 'Lora', serif; font-size: 12px; color: rgba(240,235,227,0.25); font-style: italic; line-height: 1.7; }
+    .hadith-ar { font-family: serif; font-size: 17px; color: rgba(201,169,110,0.35); text-align: right; line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="side">
+      <div>
+        <div class="side-logo">~/you</div>
+        <div class="side-arabic">بِسْمِ اللَّهِ</div>
+      </div>
+      <nav class="side-nav">
+        <a href="/" class="active">home</a>
+        <a href="/0x000">0x000</a>
+        <a href="/raw">raw</a>
+        <a href="/echoes">echoes</a>
+      </nav>
+      <div class="side-meta">
+        <span class="side-dot"></span>documenting<br />
+        Cairo · ١٤٤٦<br />
+        v0.3
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="hero">
+        <div class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="hero-eyebrow">0x000 · raw · echoes</div>
+        <h1 class="hero-h1">Where the wire<br />meets the <em>word.</em></h1>
+        <p class="hero-p">Offensive security, mathematics, Arabic, Islam, art. Not a contradiction — a whole person. Everything documented, nothing lost.</p>
+      </div>
+
+      <div class="feed">
+        <div class="feed-label">// recent</div>
+
+        <div class="entry">
+          <div class="entry-left">
+            <span class="entry-type">0x000</span>
+            3 days ago
+          </div>
+          <div>
+            <a class="entry-title" href="#">Buffer overflow on a stripped binary — what the debugger taught me</a>
+            <div class="entry-note">Got stuck for 3 hours on ASLR. Here's what finally clicked.</div>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-left">
+            <span class="entry-type">raw</span>
+            2 weeks ago
+          </div>
+          <div>
+            <a class="entry-title" href="#">على اللغة العربية وما تفعله بك حين تقرأها بعمق</a>
+            <div class="entry-note">مش بس لغة — طريقة تفكير كاملة.</div>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-left">
+            <span class="entry-type">echoes</span>
+            1 month ago
+          </div>
+          <div>
+            <a class="entry-title" href="#">On seeking knowledge as an act of worship</a>
+            <div class="entry-note">What the hadith actually means to me as someone learning to hack.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="now-strip">
+        <div>
+          <div class="now-label">// studying</div>
+          <div class="now-val">Binary exploitation</div>
+          <div class="now-sub">pwn.college · wk 4</div>
+        </div>
+        <div>
+          <div class="now-label">// reading</div>
+          <div class="now-val">Art of Problem Solving</div>
+          <div class="now-sub">ch. 7 — combinatorics</div>
+        </div>
+        <div>
+          <div class="now-label">// thinking</div>
+          <div class="now-val">Ethics of capability</div>
+          <div class="now-sub">what you can do vs. should</div>
+        </div>
+      </div>
+
+      <div class="hadith">
+        <div class="hadith-text">"The seeking of knowledge is obligatory upon every Muslim."</div>
+        <div class="hadith-ar">طَلَبُ الْعِلْمِ فَرِيضَةٌ</div>
+      </div>
+    </main>
+  </div>
+</body>
 </html>
